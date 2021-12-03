@@ -47,5 +47,10 @@ javac -cp .:DirA:DirA.DirB ClassPathMain.java
     └── Hero.java
 ```
 
+実行するときはクラスパスを指定しなくても実行できる。
+```
+java ClassPathMain
+```
+
 
 
