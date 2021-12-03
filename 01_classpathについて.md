@@ -33,3 +33,18 @@ javac -cp .:DirA:DirA.DirB ClassPathMain.java
 `
 :でフォルダを区切って指定する。
 
+結果として以下のようにclassファイルが作成された。
+`
+.
+├── ClassPathMain.class
+├── ClassPathMain.java
+└── DirA
+    ├── DirB
+    │   ├── Hero2.class
+    │   └── Hero2.java
+    ├── Hero.class
+    └── Hero.java
+`
+
+
+
