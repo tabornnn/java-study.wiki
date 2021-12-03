@@ -31,6 +31,7 @@ Hero.javaとHero2.javaはMainの中で呼び出している。
 `
 javac -cp .:DirA:DirA.DirB ClassPathMain.java
 `
+
 :でフォルダを区切って指定する。
 
 結果として以下のようにclassファイルが作成された。
