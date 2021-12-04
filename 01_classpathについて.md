@@ -53,4 +53,123 @@ java ClassPathMain
 ```
 
 
+## level1
+
+### 最終状態
+
+* jarの中にmainメソッドが存在する。
+* 展開すると直下にMain.classが配置されている。
+
+```
+$ tree
+level1
+├── MANIFEST.MF
+├── bin
+│   └── Main.class
+├── jar
+│   └── Main.jar
+└── src
+    └── Main.java
+```
+
+### コンパイルの実施
+
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level1
+
+・コンパイルを実施
+$ javac -d bin/ -sourcepath src src/*
+
+### マニフェストファイルの作成
+
+・MANIFEST.MF にmainメソッドが格納されているクラスを記載してあげる。
+```
+$ cat MANIFEST.MF 
+Main-Class: Main
+```
+
+### jarファイルの作成
+
+```
+$ cd bin   (jarファイルの作成はsourcepathに移動してから実施。jar化した時にフォルダ階層が出来上がってしまう。)
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level1/bin
+$ jar -cvfm ../jar/Main.jar ../MANIFEST.MF ./*  (jarファイルを作成してあげる)
+```
+
+### jarの中にあるMainクラスを実行
+```
+・jarの中にあるMainクラスを実行
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level1
+$ java -jar jar/Main.jar 
+a
+```
+
+## level2
+
+### 最終状態
+
+* Mainクラスはjarの中にある
+* Mainクラスはpackパッケージの中にある。
+
+```
+$ tree
+.
+├── MANIFEST.MF
+├── bin
+│   └── pack
+│       └── Main.class
+├── jar
+│   ├── Main.jar
+│   └── Main2.jar
+└── src
+    └── pack
+        └── Main.java
+```
+
+### コンパイルを実施
+```
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level2
+
+$ javac -d bin src/pack/Main.java 
+```
+### マニフェストファイルを作成
+
+Mainクラスがpackパッケージの中に存在することを明記してあげる。
+
+Main.javaには必ず「package pack」を記載する。(じゃないと認識されない)
+```
+$ cat ../MANIFEST.MF 
+Main-Class: pack/Main
+```
+
+### jarを作成
+
+```
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level2/bin
+
+$ jar -cvfm ../jar/Main.jar ../MANIFEST.MF ./*
+```
+
+
+### jarの中にあるMainクラスを実行
+
+```
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level2
+
+$ java -jar jar/Main.jar 
+a
+```
+
+
+
+
+
+
+
+
 
