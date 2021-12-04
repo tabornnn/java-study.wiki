@@ -165,10 +165,49 @@ $ java -jar jar/Main.jar
 a
 ```
 
+## level3
 
+### 最終状態
 
+* jar化されていないクラスにmainメソッドがある。
+* mainメソッドの中ではjar化されたモジュールを呼び出す。
 
+```
+level3
+├── bin
+│   └── pack
+│       └── Main.class
+├── jar
+│   └── Hello.jar
+├── jar_bin
+│   └── pack
+│       ├── Hello.class
+│       └── Hello2.class
+├── jar_src
+│   └── pack
+│       ├── Hello.java
+│       └── Hello2.java
+└── src
+    └── pack
+        └── Main.java
 
+```
+
+### マニフェストファイル
+
+jarの中にmainがないからとりあえず今回は不要
+
+### mainメソッドの実行
+
+```
+$ pwd
+/Users/tabornn/Desktop/tmp/1203/level3/bin
+
+$ java  -cp .:../jar/Hello.jar pack/Main
+a
+Hello
+Hello2
+```
 
 
 
