@@ -209,6 +209,19 @@ Hello
 Hello2
 ```
 
+## Eclipseにおけるclasspathの設定について
+
+### 外部jarの追加
+
+<img width="1440" alt="スクリーンショット 2021-12-05 16 10 47" src="https://user-images.githubusercontent.com/83579449/144737520-6eb6d85c-adeb-4329-a660-c8bb997fa11a.png">
+
+「Modulepath」ではなく「Classpath」に追加してあげないと動かない。
+
+ModulepathとはJava9から追加された機能である「モジュールシステム」を設定するためのもの。
+
+ここについては今後勉強していかないとな
+
+
 
 
 
